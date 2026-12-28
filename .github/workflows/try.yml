@@ -1,0 +1,18 @@
+name: try
+on: [push]
+permissions: { contents: read }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: echo "repository=$GITHUB_REPOSITORY owner_id=$GITHUB_REPOSITORY_OWNER_ID"
+      - name: checkout of the old address
+        uses: actions/checkout@v4
+        with: { repository: harborwall-try-a/rename-try }
+      - name: gh api with the old address
+        if: always()
+        run: gh api repos/harborwall-try-a/rename-try/commits/main --jq .sha
+      - name: gh api with the old address, a list
+        if: always()
+        run: gh api repos/harborwall-try-a/rename-try/releases --jq length
